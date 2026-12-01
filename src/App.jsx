@@ -1,22 +1,13 @@
-import { useEffect } from 'react'
-
 const asset = (name) => `${import.meta.env.BASE_URL}assets/${name}`
 
 /* ---------------------------- Data (contenu) ---------------------------- */
 
 const NAV = [
   { id: 'accueil', label: 'Accueil' },
-  { id: 'a-propos', label: 'À propos' },
   { id: 'projets', label: 'Projets' },
+  { id: 'a-propos', label: 'À propos' },
   { id: 'competences', label: 'Compétences' },
   { id: 'contact', label: 'Contact' },
-]
-
-const DOMAINES = [
-  { titre: 'WEB', texte: 'Développement de sites et applications Web' },
-  { titre: 'MOBILE', texte: 'Applications Android avec Kotlin' },
-  { titre: 'GAME', texte: 'Création de jeux avec Unity' },
-  { titre: 'BACKEND', texte: 'Java · Spring Boot · API · SQL' },
 ]
 
 const PROJECTS = [
@@ -30,9 +21,8 @@ const PROJECTS = [
       { src: asset('manara-login.png'), alt: 'Manara — page de connexion' },
     ],
     description: "CRM de gestion des activités jeunesse pour un camp : familles, animateurs et administration dans une seule plateforme. Trois espaces distincts (admin, parent, animateur) avec gestion de sessions, activités, incidents et notifications par courriel.",
-    contribution: "Cheffe d'équipe : architecture du projet, coordination de l'équipe, et développement de plusieurs modules du backend et du frontend.",
+    contribution: "J’ai défini l’architecture du projet, coordonné l’équipe et contribué au développement de l’API Spring Boot et de l’interface Angular.",
     tags: ['Spring Boot', 'Angular', 'MySQL', 'Spring Security', 'API REST'],
-    github: 'https://github.com/rosea-source',
   },
   {
     categorie: 'APPLICATION MOBILE',
@@ -61,14 +51,6 @@ const PROJECTS = [
     link: 'https://xandraines.itch.io/the-fallen-angel',
     linkLabel: 'Voir sur itch.io',
   },
-]
-
-const APPRIS = [
-  { emoji: '🧩', titre: 'RÉSOLUTION DE PROBLÈMES', texte: 'Identifier les problèmes et chercher des solutions.' },
-  { emoji: '🔧', titre: 'DÉBOGAGE', texte: 'Analyser, corriger et améliorer une application existante.' },
-  { emoji: '🤝', titre: 'TRAVAIL D\u2019ÉQUIPE', texte: 'Collaborer sur des projets réalisés dans le cadre de ma formation.' },
-  { emoji: '📚', titre: 'APPRENTISSAGE', texte: 'Découvrir de nouvelles technologies et apprendre à les utiliser.' },
-  { emoji: '🚀', titre: 'DÉPLOIEMENT', texte: 'Mettre des projets en ligne et les rendre accessibles.' },
 ]
 
 const EXPERIENCE = [
@@ -105,19 +87,9 @@ const SKILLS = [
 /* --------------------------------- App ---------------------------------- */
 
 export default function App() {
-  useEffect(() => {
-    const els = document.querySelectorAll('.reveal')
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('in-view')),
-      { threshold: 0.12 }
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [])
-
   return (
     <>
-      <a className="skip-link" href="#accueil">Aller au contenu</a>
+      <a className="skip-link" href="#contenu">Aller au contenu</a>
 
       <header className="nav-wrap">
         <nav className="nav" aria-label="Navigation principale">
@@ -133,16 +105,15 @@ export default function App() {
         </nav>
       </header>
 
-      <main>
+      <main id="contenu" tabIndex={-1}>
         {/* -------------------------------- HERO -------------------------------- */}
         <section id="accueil" className="hero band band-cream">
           <div className="hero-grid">
             <div>
               <p className="eyebrow">Étudiante en techniques de l'informatique</p>
-              <h1 className="hero-title">Bonjour, je suis Rose Alexandra Cirius.</h1>
+              <h1 className="hero-title">Rose Alexandra <em>Cirius.</em></h1>
               <p className="hero-tagline">
-                Je suis une étudiante en informatique qui aime explorer le développement web,
-                les applications mobiles et la création numérique.
+                J’ai dirigé Manara, un CRM pour un camp de jour réalisé avec Spring Boot et Angular. Je développe aussi des applications Android avec Kotlin.
               </p>
               <p className="hero-badge">À la recherche d'un stage en informatique</p>
               <div className="hero-actions">
@@ -152,60 +123,12 @@ export default function App() {
             </div>
             <div className="hero-illus">
               <img src={asset('illus-coding.svg')} alt="Illustration : développement et créativité" />
-              <div className="hero-tags">
-                <span>Java • Kotlin</span>
-                <span>Web • Unity</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ----------------------------- DOMAINES --------------------------------- */}
-        <section className="section reveal band band-milk domaines">
-          <div className="domaine-grid">
-            {DOMAINES.map((d) => (
-              <div key={d.titre} className="domaine-card">
-                <h3>{d.titre}</h3>
-                <p>{d.texte}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ------------------------------- A PROPOS ------------------------------ */}
-        <section id="a-propos" className="section reveal band band-cream">
-          <h2 className="section-title">À propos de moi</h2>
-          <div className="about-grid">
-            <div className="about-text-col">
-              <p className="about-text">
-                Je suis actuellement étudiante en Techniques de l'informatique au Cégep de Rosemont.
-              </p>
-              <p className="about-text">
-                Au cours de ma formation, j'ai eu l'occasion de travailler sur différents types de
-                projets, allant du développement web aux applications mobiles et aux jeux vidéo.
-              </p>
-              <p className="about-text">
-                J'aime particulièrement les projets qui me permettent de combiner la technologie
-                et la créativité.
-              </p>
-            </div>
-            <div className="formation-card">
-              <p className="formation-eyebrow">FORMATION</p>
-              <h3>DEC — Techniques de l'informatique</h3>
-              <p className="formation-place">Cégep de Rosemont</p>
-              <p className="formation-eyebrow" style={{ marginTop: '18px' }}>DOMAINES</p>
-              <ul className="formation-list">
-                <li>Web</li>
-                <li>Mobile</li>
-                <li>Backend</li>
-                <li>Jeu vidéo</li>
-              </ul>
             </div>
           </div>
         </section>
 
         {/* -------------------------------- PROJETS ------------------------------- */}
-        <section id="projets" className="section reveal band band-milk">
+        <section id="projets" className="section band band-milk">
           <h2 className="section-title">Mes projets</h2>
           <p className="section-subtitle">
             Quelques projets réalisés au cours de ma formation et de mes expérimentations personnelles.
@@ -215,7 +138,9 @@ export default function App() {
               <article key={p.nom} className="project-feature">
                 <div className="project-feature-media">
                   {p.images.map((img) => (
-                    <img key={img.src} src={img.src} alt={img.alt} loading="lazy" />
+                    <a key={img.src} href={img.src} target="_blank" rel="noreferrer" aria-label={img.alt + ' en grand'}>
+                      <img src={img.src} alt={img.alt} loading="lazy" />
+                    </a>
                   ))}
                 </div>
                 <div className="project-feature-body">
@@ -241,27 +166,32 @@ export default function App() {
           </div>
           <div className="project-more">
             <a className="btn btn-ghost" href="https://github.com/rosea-source" target="_blank" rel="noreferrer">
-              Voir tous mes projets →
+              Autres projets sur GitHub
             </a>
           </div>
         </section>
 
-        {/* ---------------------------- CE QUE J'AI APPRIS ------------------------ */}
-        <section className="section reveal band band-cream">
-          <h2 className="section-title">Au fil de mes projets...</h2>
-          <div className="appris-grid">
-            {APPRIS.map((a) => (
-              <div key={a.titre} className="appris-card">
-                <span className="appris-emoji" aria-hidden="true">{a.emoji}</span>
-                <h3>{a.titre}</h3>
-                <p>{a.texte}</p>
-              </div>
-            ))}
+        {/* ------------------------------- A PROPOS ------------------------------ */}
+        <section id="a-propos" className="section band band-cream">
+          <h2 className="section-title">À propos de moi</h2>
+          <div className="about-grid">
+            <div className="about-text-col">
+              <p className="about-text">
+                Au Cégep de Rosemont, j’ai travaillé en équipe sur des applications web et mobiles
+                ainsi que sur des jeux Unity. J’aime relier les besoins des utilisateurs aux écrans
+                et aux données qui les font fonctionner.
+              </p>
+            </div>
+            <div className="formation-card">
+              <p className="formation-eyebrow">FORMATION</p>
+              <h3>DEC — Techniques de l'informatique</h3>
+              <p className="formation-place">Cégep de Rosemont</p>
+            </div>
           </div>
         </section>
 
         {/* ------------------------------- EXPERIENCE ----------------------------- */}
-        <section className="section reveal band band-milk experience">
+        <section className="section band band-milk experience">
           <h2 className="section-title">Expérience</h2>
           <div className="experience-list">
             {EXPERIENCE.map((e) => (
@@ -280,7 +210,7 @@ export default function App() {
         </section>
 
         {/* ---------------------------- COMPÉTENCES ------------------------------ */}
-        <section id="competences" className="section reveal band band-cream">
+        <section id="competences" className="section band band-cream">
           <h2 className="section-title">Compétences</h2>
           <div className="skills-grid">
             {SKILLS.map((s) => (
@@ -295,27 +225,24 @@ export default function App() {
         </section>
 
         {/* -------------------------------- CONTACT ------------------------------- */}
-        <section id="contact" className="section reveal contact band band-milk">
+        <section id="contact" className="section contact band band-milk">
           <h2 className="section-title">Vous avez un stage à me proposer ?</h2>
-          <p className="contact-text">
-            J'aimerais avoir l'occasion de mettre mes compétences en pratique, de contribuer à des
-            projets concrets et de continuer à apprendre dans un environnement professionnel.
-          </p>
+          <p className="contact-text">Écris-moi pour discuter d’un stage ou de l’un de mes projets.</p>
           <div className="contact-links">
             <a href="mailto:rosealexandracirius@gmail.com" className="btn btn-primary">
-              ✉ rosealexandracirius@gmail.com
+              rosealexandracirius@gmail.com
             </a>
             <a
               href="https://www.linkedin.com/in/rose-alexandra-cirius-1197b1218"
               target="_blank" rel="noreferrer" className="btn btn-ghost"
             >
-              🔗 LinkedIn
+              LinkedIn
             </a>
             <a
               href="https://github.com/rosea-source"
               target="_blank" rel="noreferrer" className="btn btn-ghost"
             >
-              💻 GitHub
+              GitHub
             </a>
           </div>
         </section>

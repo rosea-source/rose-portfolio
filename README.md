@@ -17,17 +17,14 @@ npm run dev
 3. Vercel détecte Vite automatiquement (build: `npm run build`, output: `dist`).
 4. Clique "Deploy". Chaque `git push` redéploie automatiquement.
 
-## À personnaliser avant de publier
+## Mettre à jour les projets
 
-- Le lien GitHub dans la section Contact (`src/App.jsx`) pointe vers un espace
-  réservé — remplace-le par ton vrai profil.
-- Le lien itch.io de "The Fallen Angel" est un espace réservé — mets le vrai lien.
-- Ajoute d'autres projets en dupliquant un objet dans le tableau `PROJECTS`
-  (`src/App.jsx`), ou remplis la carte "Prochain projet".
+Les fiches et leurs liens sont définis dans `src/App.jsx`. Les captures et le CV se trouvent dans `public/assets`.
 
-## Note vie privée
+- Manara présente des captures ouvrables en grand. Ajoute le lien du dépôt ou de la démo si tu peux le partager.
+- Le projet Android utilise une illustration en attendant des captures de l’application.
+- The Fallen Angel est lié à sa page itch.io.
 
-Ton adresse postale et ton numéro de téléphone (présents sur ton CV) n'ont
-volontairement pas été mis sur le site public — seulement ton courriel et ton
-LinkedIn. Un portfolio public est indexé par Google, donc mieux vaut limiter
-ce qui identifie où tu habites.
+## CV public
+
+Le PDF du CV est livré avec le site. Vérifie que seules les coordonnées que tu souhaites publier y figurent avant le déploiement.
